@@ -37,7 +37,10 @@ resource "aws_iam_role" "terrateam_role" {
             "token.actions.githubusercontent.com:aud" : "sts.amazonaws.com"
           },
           StringLike : {
-            "token.actions.githubusercontent.com:sub" : "repo:${var.github_org}/*"
+            "token.actions.githubusercontent.com:sub" : concat(
+              ["repo:${var.github_org}/*"],
+              var.github_org_id == null ? [] : ["repo:${var.github_org}@${var.github_org_id}/*"]
+            )
           }
         }
       }
